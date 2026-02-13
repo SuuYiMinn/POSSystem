@@ -1,0 +1,58 @@
+﻿@model List<POSSystem.Models.Sale>
+
+@{
+    ViewData["Title"] = "Daily Sales Report";
+    var totalRevenue = ViewBag.TotalRevenue;
+    var totalSales = ViewBag.TotalSales;
+}
+
+<h2>Daily Sales Report</h2>
+
+<form method="get" class="mb-3">
+    <input type="date" name="date"
+           value="@(((DateTime)ViewBag.SelectedDate).ToString("yyyy-MM-dd"))"
+           class="form-control w-auto d-inline-block" />
+    <button type="submit" class="btn btn-primary">Filter</button>
+   
+    <a asp-action="ExportCsv"
+       asp-route-date="@ViewBag.SelectedDate"
+       class="btn btn-success ms-2">
+        Export CSV
+    </a>
+</form>
+
+<div class="mb-3">
+    <strong>Total Sales:</strong> @totalSales <br />
+    <strong>Total Revenue:</strong> @totalRevenue
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Invoice No</th>
+            <th>Date</th>
+            <th>Cashier</th>
+            <th>Total Amount</th>
+            <th>View</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sale in Model)
+        {
+            <tr>
+                <td>@sale.InvoiceNo</td>
+                <td>@sale.SaleDate</td>
+                <td>@sale.User?.FullName</td>
+                <td>@sale.TotalAmount</td>
+                <td>
+                    <a asp-controller="Sale"
+                       asp-action="Invoice"
+                       asp-route-id="@sale.SaleId"
+                       class="btn btn-sm btn-info">
+                        View
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Revenue Summary";
+}
+
+<h2>Revenue Summary</h2>
+
+<div class="card p-3 mb-3">
+    <p><strong>Total Revenue:</strong> @ViewBag.TotalRevenue</p>
+    <p><strong>Total Sales:</strong> @ViewBag.TotalSales</p>
+</div>
+
+<a asp-action="DailySales" class="btn btn-primary">View Daily Sales</a>

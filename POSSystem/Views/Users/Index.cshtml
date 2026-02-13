@@ -1,0 +1,38 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using POSSystem.Models
+
+@model IEnumerable<POSSystem.Models.ApplicationUser>
+@inject UserManager<POSSystem.Models.ApplicationUser> UserManager
+
+<h2>Users List</h2>
+<a class="btn btn-primary mb-2" href="@Url.Action("Create")">Create User</a>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Roles</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            var roles = await UserManager.GetRolesAsync(user);
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+                <td>@string.Join(", ", roles)</td>
+                <td>
+                    <a class="btn btn-danger btn-sm" href="@Url.Action("Delete", new { id = user.Id })" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

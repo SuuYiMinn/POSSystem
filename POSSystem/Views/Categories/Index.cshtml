@@ -1,0 +1,26 @@
+﻿@model IEnumerable<POSSystem.Models.Category>
+
+<h2>Categories</h2>
+<a class="btn btn-primary" href="@Url.Action("Create")">Add Category</a>
+<table class="table table-bordered mt-2">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>IsActive</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cat in Model)
+        {
+            <tr>
+                <td>@cat.Name</td>
+                <td>@cat.IsActive</td>
+                <td>
+                    <a class="btn btn-warning btn-sm" href="@Url.Action("Edit", new { id = cat.CategoryId })">Edit</a>
+                    <a class="btn btn-danger btn-sm" href="@Url.Action("Delete", new { id = cat.CategoryId })">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

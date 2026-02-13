@@ -1,0 +1,56 @@
+﻿@model POSSystem.Models.Sale
+@{
+    ViewData["Title"] = "Invoice";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow p-4">
+
+        <div class="d-flex justify-content-between">
+            <h2>Invoice</h2>
+            <button onclick="window.print()" class="btn btn-primary">
+                Print
+            </button>
+        </div>
+
+        <hr />
+
+        <p><strong>Invoice No:</strong> @Model.InvoiceNo</p>
+        <p><strong>Date:</strong> @Model.SaleDate.ToString("dd-MM-yyyy HH:mm")</p>
+        <p><strong>Cashier:</strong> @Model.User?.FullName</p>
+
+        <table class="table table-bordered mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.SaleItems)
+                {
+                        <tr>
+                            <td>@item.Product.Name</td>
+                            <td>@item.Quantity</td>
+                            <td>@item.Price</td>
+                            <td>@(item.Quantity * item.Price)</td>
+                        </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="text-end">
+            <h4>Total: @Model.TotalAmount</h4>
+        </div>
+
+    </div>
+    <a asp-action="DownloadInvoice"
+       asp-route-id="@Model.SaleId"
+       class="btn btn-danger">
+        Download PDF
+    </a>
+
+</div>

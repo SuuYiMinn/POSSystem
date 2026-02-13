@@ -1,0 +1,103 @@
+﻿@model IEnumerable<POSSystem.Models.Product>
+@using POSSystem.Models
+@{
+    ViewData["Title"] = "POS Sales";
+    var cart = ViewBag.Cart as List<CartItem> ?? new List<CartItem>();
+    var totalAmount = ViewBag.TotalAmount ?? 0m;
+}
+
+<h2>POS Sales Screen</h2>
+
+<form method="get">
+    <input type="text" name="search" placeholder="Search product or category" class="form-control mb-2" />
+    <button type="submit" class="btn btn-primary mb-2">Search</button>
+</form>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model)
+        {
+            <tr>
+                <td>@product.Name</td>
+                <td>@product.Category.Name</td>
+                <td>@product.Price</td>
+                <td>@product.StockQty</td>
+                <td>
+                    <form asp-action="AddToCart" method="post">
+                        <input type="hidden" name="productId" value="@product.ProductId" />
+                        <input type="number" name="quantity" value="1" min="1" max="@product.StockQty" class="form-control d-inline-block w-auto" />
+                        <button type="submit" class="btn btn-success btn-sm">Add</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Cart</h3>
+@if (cart.Count == 0)
+{
+    <p>Cart is empty</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in cart)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.Price</td>
+                    <td>
+                        <form asp-action="UpdateCart" method="post">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <input type="number" name="quantity" value="@item.Quantity" min="0" class="form-control d-inline-block w-auto" />
+                            <button type="submit" class="btn btn-warning btn-sm">Update</button>
+                        </form>
+                    </td>
+                    <td>@(item.Price * item.Quantity)</td>
+                    <td>
+                        <form asp-action="UpdateCart" method="post">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <input type="hidden" name="quantity" value="0" />
+                            <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    
+
+<h4 class="text-end">Total: @totalAmount</h4>
+
+<div class="text-end mt-3">
+    <form asp-action="Checkout" method="post">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-success px-4">
+            Checkout
+        </button>
+    </form>
+</div>
+
+
+
+}
